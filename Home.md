@@ -3,5 +3,19 @@ This repository contains a set of dynamic-graph entities for the implementation 
 
 ![sot-torque-control-overview](http://projects.laas.fr/gepetto/img/sot-torque-control-overview.png)
 
+## General Information
+All the entities in sot-torque-control have a command `init` that needs to be called to initialize the entity. Typically the init command takes as input the control loop period `dt` and other necessary information. Once you are connected to the python terminal on the robot, you can start creating entities and plugging signals. Once your computational graph is ready you can start the computation by using the appropriate script `start_dynamic_graph`.
+
+All entities have an extremely useful command to retrieve the list of signals:
+* `displaySignals()`
+
+and another command to retrieve the list of commands:
+* `commands()`
+
+These will be your best friends for the first few weeks!
+
 ## Device
 The device entity represents the robot. Even if it does not belong to sot-torque-control---but to sot-core---we describe it here because it is fundamental to understand the whole system. The output signals of the device are the sensor measurements (e.g. encoders, IMU, force/torque sensors). The input signal of the device are the motor commands (typically motor currents). When connecting to the python interpreter on the robot the device entity already exists and you can access it through `robot.device`.
+
+## Control Manager
+The role of this entity is to handle the fact that not all of the robot joints may be controlled by the same controller. For instance, small joints such as wrists, grippers and neck may be position controlled, whereas the other joints may be torque controlled. The input signals of the Control Manager are the control commands computed by all the available controllers (i.e. position and torque controller in the figure above). The output signal is the control command to send to the device. To change the control mode of a joint you can use the command `setCtrlMode` (see also command `getCtrlMode`).
