@@ -30,3 +30,20 @@ This entity implements the joint torque control using a simple linear model for 
 * a linear relationship between motor current and joint torque (i.e. we neglect the electric pole of the motor transfer function because it is typically much faster than the mechanical motor dynamics)
 
 The main input signals of this entity are the desired joint torques, the estimated joint torques, and the estimated joint velocities. The main output signal contains the desired motor currents.
+
+## Inverse Dynamics Balance Controller
+This entity implements a balance control for the robot based on inverse dynamics. Currently the controller has three tasks:
+* Center of Mass (CoM) trajectory tracking
+* Joint posture trajectory tracking
+* Minimization of tangential forces and moments at the feet
+
+Each task has a weight that determines its (soft) priority with respect to the others.
+The controller also takes care of having contact forces inside the friction cones and satisfying the torque limits.
+
+The main input signals of this entity are:
+* q: robot configuration (including floating base)
+* v: robot velocities (including floating base)
+* CoM reference trajectory (along with its first two time derivatives)
+* joint reference trajectory (along with its first two time derivatives)
+
+Its main output signal contains the desired joint torques.
