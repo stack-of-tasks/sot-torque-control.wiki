@@ -63,3 +63,8 @@ This general-purpose entity can generate arbitrary Nd trajectories. For instance
 * `startLinChirp`: chirp (i.e. sinusoid with linearly varying frequency)
 
 The entity also provides the first two derivatives of the generated trajectory.
+
+## Joint Trajectory Generator
+This entity is a version of NdTrajectoryGenerator dedicated to the joint trajectories. The main differences with respect to NdTrajectoryGenerator are:
+* The joints are identified by their short name rather than by index; joint short names for HRP-2 are defined in the include file hrp2_common.hh, e.g. 'rsp'=right shoulder pitch, 'lk'=left knee.
+* The joint limits are taken into account so as to avoid generating a trajectory that leads the joint to a collision with the limit.
