@@ -12,7 +12,8 @@ All entities have an extremely useful command to retrieve the list of signals:
 and another command to retrieve the list of commands:
 * `commands()`
 
-These will be your best friends for the first few weeks!
+These will be your best friends for the first few weeks! The documentation of a command can be seen by using the `help` python function. For instance, to get the documentation of the command `move` of the entity `traj_gen` you would type:
+* `help(traj_gen.command)`
 
 ## Device
 The device entity represents the robot. Even if it does not belong to sot-torque-control---but to sot-core---we describe it here because it is fundamental to understand the whole system. The output signals of the device are the sensor measurements (e.g. encoders, IMU, force/torque sensors). The input signal of the device are the motor commands (typically motor currents). When connecting to the python interpreter on the robot the device entity already exists and you can access it through `robot.device`.
@@ -47,3 +48,18 @@ The main input signals of this entity are:
 * joint reference trajectory (along with its first two time derivatives)
 
 Its main output signal contains the desired joint torques.
+
+## Force Torque Estimator
+The main role of this entity is to estimate the joint torques. To do that, it uses the dynamic model of the robot, together with an estimation of the joint positions, velocities, accelerations, and the external contact wrenches (i.e. forces and moments). The joint velocities and accelerations are estimated using a derivative filter, while the contact wrenches are measured by the robot 6-axis F/T sensors. 
+
+One of the main parameters of this entity is the estimation delay, which is specified when calling the `init` command. A larger delay results in smoother estimations.
+
+## Nd Trajectory Generator
+This general-purpose entity can generate arbitrary Nd trajectories. For instance, in the figure above it is used to generate the 3d CoM trajectory. Currently this entity has the following commands to generate different kinds of trajectories (but more can be added):
+* `move`: minimum-jerk point to point
+* `startSinusoid`: sinusoid
+* `startTriangle`: triangular trajectory
+* `startConstAcc`: piecewise-constant acceleration
+* `startLinChirp`: chirp (i.e. sinusoid with linearly varying frequency)
+
+The entity also provides the first two derivatives of the generated trajectory.
