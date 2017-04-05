@@ -21,10 +21,10 @@ The device entity represents the robot. Even if it does not belong to `sot-torqu
 ## [Control Manager](https://github.com/stack-of-tasks/sot-torque-control/blob/master/src/control-manager.cpp)
 The main role of this entity is to handle the fact that not all of the robot joints may be controlled by the same controller. For instance, small joints such as wrists, grippers and neck are typically position controlled, whereas the other joints are torque controlled. The input signals of the Control Manager are the control commands computed by all the available controllers (i.e. position and torque controller in the figure above). The output signal is the control command to send to the device. To change the control mode of a joint you can use the command `setCtrlMode` (see also commands `getCtrlMode`, `addCtrlMode` and `ctrlModes`). When changing control mode of a joint, to avoid discontinuities, the Control Manager performs a linear interpolation of 1 second between the old and the new control signal. Another key feature of the Control Manager is a safety check: in case the control commands are too large it prints an error message and starts commanding zero current to the device. The maximum control can be changed through the input signal `max_current`. The stop of the control can also be triggered by another entity through the input signal `emergencyStop`. 
 
-## Position Controller
+## [Position Controller](https://github.com/stack-of-tasks/sot-torque-control/blob/master/src/position-controller.cpp)
 This entity implements a simple Proportional-Derivative (PD) joint position control. The input signals are the encoder measurements, the reference joint positions and velocities and the PD gains. The output signal contains the desired motor currents.
 
-## Torque Controller
+## [Torque Controller](https://github.com/stack-of-tasks/sot-torque-control/blob/master/src/joint-torque-controller.cpp)
 This entity implements the joint torque control using a simple linear model for the relationship between motor current, joint torque and joint velocity. This model accounts for:
 * viscous friction (proportional to joint velocity)
 * Coulomb friction (proportional to the sign of joint velocity)
@@ -32,7 +32,7 @@ This entity implements the joint torque control using a simple linear model for 
 
 The main input signals of this entity are the desired joint torques, the estimated joint torques, and the estimated joint velocities. The main output signal contains the desired motor currents.
 
-## Inverse Dynamics Balance Controller
+## [Inverse Dynamics Balance Controller](https://github.com/stack-of-tasks/sot-torque-control/blob/master/src/inverse-dynamics-balance-controller.cpp)
 This entity implements a balance control for the robot based on inverse dynamics. Currently the controller has three tasks:
 * Center of Mass (CoM) trajectory tracking
 * Joint posture trajectory tracking
@@ -49,7 +49,7 @@ The main input signals of this entity are:
 
 Its main output signal contains the desired joint torques.
 
-## Force Torque Estimator
+## [Force Torque Estimator](https://github.com/stack-of-tasks/sot-torque-control/blob/master/src/force-torque-estimator.cpp)
 The main role of this entity is to estimate the joint torques. To do that, it uses the dynamic model of the robot, together with an estimation of the joint positions, velocities, accelerations, and the external contact wrenches (i.e. forces and moments). The joint velocities and accelerations are estimated using a derivative filter, while the contact wrenches are measured by the robot 6-axis F/T sensors. 
 
 One of the main parameters of this entity is the estimation delay, which is specified when calling the `init` command. A larger delay results in smoother estimations.
@@ -64,13 +64,13 @@ This general-purpose entity can generate arbitrary Nd trajectories. For instance
 
 The entity also provides the first two derivatives of the generated trajectory.
 
-## Joint Trajectory Generator
+## [Joint Trajectory Generator](https://github.com/stack-of-tasks/sot-torque-control/blob/master/src/joint-trajectory-generator.cpp)
 This entity is a version of NdTrajectoryGenerator dedicated to the joint trajectories. The main differences with respect to NdTrajectoryGenerator are:
 * The joints are identified by their short name rather than by index; joint short names for HRP-2 are defined in the include file hrp2_common.hh, e.g. 'rsp'=right shoulder pitch, 'lk'=left knee.
 * The joint limits are taken into account so as to avoid generating a trajectory that leads the joint to a collision with the limit.
 * The generated trajectories start form the current joint positions
 
-## Free Flyer Locator
+## [Free Flyer Locator](https://github.com/stack-of-tasks/sot-torque-control/blob/master/src/free-flyer-locator.cpp)
 This entity computes the pose and velocity of the free flyer (i.e. the robot's floating base) assuming that the pose of the feet is known. In particular, for each leg, the forward kinematics is used to compute the pose of the base. Then the two estimations (from the left and the right foot) are averaged. Note that this computation assumes a rigid kinematic structure (which is not the case for HRP-2). Similarly, the base velocity is computed from the joint velocities assuming that the feet do not move, averaging the two estimations obtained from the two feet.
 
 The output signals of this entity are:
