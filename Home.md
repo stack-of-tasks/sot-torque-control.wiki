@@ -73,7 +73,13 @@ This entity is a version of NdTrajectoryGenerator dedicated to the joint traject
 ## Free Flyer Locator
 This entity computes the pose and velocity of the free flyer (i.e. the robot's floating base) assuming that the pose of the feet is known. In particular, for each leg, the forward kinematics is used to compute the pose of the base. Then the two estimations (from the left and the right foot) are averaged. Note that this computation assumes a rigid kinematic structure (which is not the case for HRP-2). Similarly, the base velocity is computed from the joint velocities assuming that the feet do not move, averaging the two estimations obtained from the two feet.
 
-The two main output signals of this entity are:
+The output signals of this entity are:
 * `base6dFromFoot_encoders`: the robot positions, including first the free-flyer (where orientation is represented using roll-pitch-yaw), and then the joints
 * `freeflyer_aa`: the free-flyer pose, where orientation is represented using the angle-axis convention
 * `v`: the robot velocities, including first the base and then the joint velocities
+
+## Flex Estimator (real name DGIMUModelBaseFlexEstimation)
+This entity belongs to the repository [sot-state-observation](https://github.com/amifsud/sot-state-observation), and it implements an Extended Kalman Filter dedicated to the estimation of the state of the flexibility in HRP-2's feet. 
+
+## From Local To Global Frame
+This entity belongs to the repository [sot-state-observation](https://github.com/amifsud/sot-state-observation). It takes as input a frame, and it gives as output the same frame after applying the transformation due to the flexibility. For instance, in the figure above, it takes as input the floating-base frame (as computed by FreeFlyerLocator, which neglects the flexibility in HRP-2's feet) and it gives as output the floating-base frame considering the deformation due to the flexibility. It does also the same thing for the velocity.
