@@ -69,3 +69,11 @@ This entity is a version of NdTrajectoryGenerator dedicated to the joint traject
 * The joints are identified by their short name rather than by index; joint short names for HRP-2 are defined in the include file hrp2_common.hh, e.g. 'rsp'=right shoulder pitch, 'lk'=left knee.
 * The joint limits are taken into account so as to avoid generating a trajectory that leads the joint to a collision with the limit.
 * The generated trajectories start form the current joint positions
+
+## Free Flyer Locator
+This entity computes the pose and velocity of the free flyer (i.e. the robot's floating base) assuming that the pose of the feet is known. In particular, for each leg, the forward kinematics is used to compute the pose of the base. Then the two estimations (from the left and the right foot) are averaged. Note that this computation assumes a rigid kinematic structure (which is not the case for HRP-2). Similarly, the base velocity is computed from the joint velocities assuming that the feet do not move, averaging the two estimations obtained from the two feet.
+
+The two main output signals of this entity are:
+* `base6dFromFoot_encoders`: the robot positions, including first the free-flyer (where orientation is represented using roll-pitch-yaw), and then the joints
+* `freeflyer_aa`: the free-flyer pose, where orientation is represented using the angle-axis convention
+* `v`: the robot velocities, including first the base and then the joint velocities
