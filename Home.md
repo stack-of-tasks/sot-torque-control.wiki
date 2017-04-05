@@ -18,7 +18,7 @@ These will be your best friends for the first few weeks! The documentation of a 
 ## Device
 The device entity represents the robot. Even if it does not belong to `sot-torque-control`---but to `sot-core`---we describe it here because it is fundamental to understand the whole system. The output signals of the device are the sensor measurements (e.g. encoders, IMU, force/torque sensors). The input signal of the device are the motor commands (typically motor currents). When connecting to the python interpreter on the robot the device entity already exists and you can access it through `robot.device`.
 
-## Control Manager
+## [Control Manager](https://github.com/stack-of-tasks/sot-torque-control/blob/master/src/control-manager.cpp)
 The main role of this entity is to handle the fact that not all of the robot joints may be controlled by the same controller. For instance, small joints such as wrists, grippers and neck are typically position controlled, whereas the other joints are torque controlled. The input signals of the Control Manager are the control commands computed by all the available controllers (i.e. position and torque controller in the figure above). The output signal is the control command to send to the device. To change the control mode of a joint you can use the command `setCtrlMode` (see also commands `getCtrlMode`, `addCtrlMode` and `ctrlModes`). When changing control mode of a joint, to avoid discontinuities, the Control Manager performs a linear interpolation of 1 second between the old and the new control signal. Another key feature of the Control Manager is a safety check: in case the control commands are too large it prints an error message and starts commanding zero current to the device. The maximum control can be changed through the input signal `max_current`. The stop of the control can also be triggered by another entity through the input signal `emergencyStop`. 
 
 ## Position Controller
@@ -54,7 +54,7 @@ The main role of this entity is to estimate the joint torques. To do that, it us
 
 One of the main parameters of this entity is the estimation delay, which is specified when calling the `init` command. A larger delay results in smoother estimations.
 
-## Nd Trajectory Generator
+## [Nd Trajectory Generator](https://github.com/stack-of-tasks/sot-torque-control/blob/master/src/nd-trajectory-generator.cpp)
 This general-purpose entity can generate arbitrary Nd trajectories. For instance, in the figure above it is used to generate the 3d CoM trajectory. Currently this entity has the following commands to generate different kinds of trajectories (but more can be added):
 * `move`: minimum-jerk point to point
 * `startSinusoid`: sinusoid
