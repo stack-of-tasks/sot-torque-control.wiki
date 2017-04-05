@@ -22,3 +22,11 @@ The main role of this entity is to handle the fact that not all of the robot joi
 
 ## Position Controller
 This entity implements a simple Proportional-Derivative (PD) joint position control. The input signals are the encoder measurements, the reference joint positions and velocities and the PD gains. The output signal contains the desired motor currents.
+
+## Torque Controller
+This entity implements the joint torque control using a simple linear model for the relationship between motor current, joint torque and joint velocity. This model accounts for:
+* viscous friction (proportional to joint velocity)
+* Coulomb friction (proportional to the sign of joint velocity)
+* a linear relationship between motor current and joint torque (i.e. we neglect the electric pole of the motor transfer function because it is typically much faster than the mechanical motor dynamics)
+
+The main input signals of this entity are the desired joint torques, the estimated joint torques, and the estimated joint velocities. The main output signal contains the desired motor currents.
