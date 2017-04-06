@@ -4,7 +4,7 @@ This repository contains a set of dynamic-graph entities for the implementation 
 ![sot-torque-control-overview](http://projects.laas.fr/gepetto/img/sot-torque-control-overview.png)
 
 ## General Information
-All the entities in sot-torque-control have a command `init` that needs to be called to initialize the entity. Typically the init command takes as input the control loop period `dt` and other necessary information. Once you are connected to the python terminal on the robot, you can start creating entities and plugging signals. Once your computational graph is ready you can start the computation by using the appropriate script `start_dynamic_graph`.
+All the entities in sot-torque-control have a command `init` that needs to be called to initialize the entity. Typically the init command takes as input the control loop period `dt` and other necessary information. Once you are connected to the python terminal on the robot, you can start creating entities and plugging signals. Once your computational graph is ready you can start the computation (either by using the python function `start_sot()`, or calling the script `start_dynamic_graph.sh`).
 
 All entities have an extremely useful command to retrieve the list of signals:
 * `displaySignals()`
