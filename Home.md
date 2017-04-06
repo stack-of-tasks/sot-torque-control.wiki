@@ -13,7 +13,7 @@ and another command to retrieve the list of commands:
 * `commands()`
 
 These will be your best friends for the first few weeks! The documentation of a command can be seen by using the `help` python function. For instance, to get the documentation of the command `move` of the entity `traj_gen` you would type:
-* `help(traj_gen.command)`
+* `help(traj_gen.move)`
 
 ## Device
 The device entity represents the robot. Even if it does not belong to `sot-torque-control`---but to `sot-core`---we describe it here because it is fundamental to understand the whole system. The output signals of the device are the sensor measurements (e.g. encoders, IMU, force/torque sensors). The input signal of the device are the motor commands (typically motor currents). When connecting to the python interpreter on the robot the device entity already exists and you can access it through `robot.device`.
